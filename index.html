@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoClass - Planta Virtual</title>
+  <!-- Fuentes de Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display&family=Quicksand&display=swap" rel="stylesheet" />
+  <style>
+    /* Paleta de colores */
+    :root {
+      --verde-oscuro: #0F1E14;
+      --verde-hoja: #2E7D32;
+      --verde-claro: #A8D5BA;
+      --beige: #E5E2DA;
+      --negro-suave: #1C1C1C;
+      --blanco-roto: #F9F9F6;
+    }
+
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background-color: var(--beige);
+      color: var(--negro-suave);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+
+    /* --- FRANJA SUPERIOR --- */
+    header {
+      background-color: var(--verde-oscuro);
+      color: var(--blanco-roto);
+      width: 100%;
+      max-height: 4cm;
+      min-height: 2.5cm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      font-size: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      font-weight: 500;
+    }
+
+    /* Nombre EcoClass a la izquierda */
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      user-select: none;
+    }
+
+    /* Contenedor central para botones acerca, misión y visión */
+    nav {
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      gap: 2rem;
+      font-size: 1rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--blanco-roto);
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      transition: background-color 0.3s ease;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    nav button:hover,
+    nav button:focus {
+      background-color: var(--verde-hoja);
+      outline: none;
+    }
+
+    /* Zona para mostrar texto al hacer clic */
+    #infoModal {
+      position: fixed;
+      top: 4.5cm;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 650px;
+      max-height: 280px;
+      overflow-y: auto;
+      background-color: var(--beige);
+      color: var(--negro-suave);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      display: none;
+      z-index: 1100;
+      line-height: 1.5;
+    }
+
+    #infoModal p {
+      margin-bottom: 0.6rem;
+    }
+    #infoModal button#closeInfo {
+      margin-top: 1rem;
+      background-color: var(--verde-hoja);
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      color: var(--blanco-roto);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+    }
+    #infoModal button#closeInfo:hover {
+      background-color: var(--verde-oscuro);
+    }
+
+    /* --- CUADRO CENTRAL VERDE --- */
+    main {
+      margin-top: 3rem;
+      background-color: var(--verde-hoja);
+      width: 90vw;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 12px 18px rgba(46,125,50,0.54);
+      padding: 2rem 1.5rem 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--beige);
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      user-select: none;
+    }
+
+    main img {
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 7px 14px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    main h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--beige);
+      font-weight: 700;
+    }
+
+    main button#btnContinuar {
+      margin-top: 1.2rem;
+      background-color: var(--verde-claro);
+      border: none;
+      padding: 0.8rem 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 30px;
+      color: var(--verde-oscuro);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 7px rgba(168,213,186,0.75);
+      font-family: 'Quicksand', sans-serif;
+    }
+    main button#btnContinuar:hover {
+      background-color: var(--beige);
+      color: var(--verde-hoja);
+    }
+    
+    /* --- CONTENEDOR PLANTA VIRTUAL Y CRECIMIENTO --- */
+    #plantaVirtualContainer {
+      margin-top: 2rem;
+      width: 320px;
+      height: 400px;
+      background-color: var(--beige);
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(15,30,20,0.45);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Planta y maceta */
+    #planta {
+      position: relative;
+      width: 220px;
+      height: 300px;
+      background-image: url('planta-feliz.png');
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: contain;
+      margin-bottom: 1rem;
+    }
+
+    /* Destellos animados para el crecimiento */
+    .destello {
+      position: absolute;
+      background: radial-gradient(circle at center, #A8D5BA 0%, rgba(168,213,186,0) 70%);
+      border-radius: 50%;
+      animation: destelloAnim 2s ease-out forwards;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes destelloAnim {
+      0% {
+        opacity: 1;
+        transform: scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2.5);
+      }
+    }
+
+    /* Botón reto diario */
+    #btnReto {
+      background-color: var(--verde-hoja);
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 25px;
+      color: var(--blanco-roto);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 5px 8px rgba(46,125,50,0.8);
+      user-select: none;
+    }
+    #btnReto:hover {
+      background-color: var(--verde-claro);
+      color: var(--verde-oscuro);
+      box-shadow: 0 8px 14px rgba(168,213,186,0.8);
+    }
+
+    /* Texto de estado */
+    #estadoCrecimiento {
+      margin-top: 0.7rem;
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      color: var(--verde-oscuro);
+      font-weight: 600;
+      min-height: 30px;
+      user-select: none;
+    }
+
+    /* Scroll scrollbar para modal */
+    #infoModal::-webkit-scrollbar {
+      width: 8px;
+    }
+    #infoModal::-webkit-scrollbar-thumb {
+      background-color: var(--verde-hoja);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FRANJA SUPERIOR -->
+  <header>
+    <div class="logo" aria-label="Nombre EcoClass">EcoClass</div>
+    <nav role="navigation" aria-label="Navegación principal">
+      <button id="btnAcerca" aria-haspopup="dialog" aria-controls="infoModal">Acerca de este proyecto</button>
+      <button id="btnMision" aria-haspopup="dialog" aria-controls="infoModal">Misión</button>
+      <button id="btnVision" aria-haspopup="dialog" aria-controls="infoModal">Visión</button>
+    </nav>
+  </header>
+
+  <div id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" tabindex="-1">
+    <div id="infoContent"></div>
+    <button id="closeInfo" aria-label="Cerrar información">Cerrar</button>
+  </div>
+
+  <!-- CUADRO CENTRAL -->
+  <main>
+    <img src="planta-feliz.png" alt="Planta feliz dando la bienvenida" />
+    <h1>Bienvenido a EcoClass</h1>
+    <p>Haz clic en continuar para obtener tu planta virtual.</p>
+    <button id="btnContinuar" aria-label="Continuar para ver planta virtual">Continuar</button>
+  </main>
+
+  <!-- Contenedor planta virtual oculto inicialmente -->
+  <section id="plantaVirtualContainer" aria-live="polite" aria-label="Planta virtual y controles">
+    <div id="planta" aria-label="Planta virtual feliz con maceta"></div>
+    <button id="btnReto" aria-label="Cumplí mi reto diario">Cumplí mi reto diario</button>
+    <div id="estadoCrecimiento" aria-live="assertive"></div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    // Información para modal
+    const textos = {
+      acerca: `El proyecto EcoClass es una innovadora aplicación educativa ecológica y participativa diseñada para que los estudiantes del Colegio Campestre Padre Arturo se formen como ciudadanos íntegros, viviendo y promoviendo los valores del Evangelio a través del cuidado de la creación. Esta plataforma digital invita a los estudiantes a vivir la ecología desde el amor, el servicio, la creatividad y el trabajo colaborativo, fortaleciendo su proyecto de vida mediante acciones responsables y cotidianas. Con retos ecológicos semanales enfocados en valores cristianos, gamificación formativa, y un sistema de incentivos espirituales, motivacionales, sociales y educativos, EcoClass busca fomentar un fuerte sentido de pertenencia, cuidado ambiental y liderazgo ecológico dentro de la comunidad educativa. Así, el proyecto contribuye al desarrollo humano y la formación de jóvenes comprometidos con su futuro y el planeta, en plena armonía con la misión educativa del colegio.`,
+      mision: `Ecoclass es una empresa educativa de carácter privado y con fines de lucro, su funcionalidad es ser una herramienta educativa líder en el ámbito escolar que fomente una cultura ambiental consciente, participativa y transformadora, integrando la tecnología y metodología innovadora de aprendizaje lúdico como medios para promover hábitos sostenibles en niños y jóvenes. Busca generar un impacto positivo y duradero tanto en los estudiantes como en su entorno, contribuyendo así a la formación de ciudadanos responsables, empáticos y comprometidos con el cuidado del planeta.`,
+      vision: `Para el año 2030, EcoClass será una herramienta que mostrará un cambio positivo en la percepción ecológica de la comunidad educativa del Colegio Campestre Padre Arturo y se consolidará como una página web educativa reconocida a nivel nacional por su capacidad de transformar la educación ambiental en las instituciones escolares.`,
+    };
+
+    // Elementos del DOM
+    const btnAcerca = document.getElementById('btnAcerca');
+    const btnMision = document.getElementById('btnMision');
+    const btnVision = document.getElementById('btnVision');
+    const infoModal = document.getElementById('infoModal');
+    const infoContent = document.getElementById('infoContent');
+    const btnCloseInfo = document.getElementById('closeInfo');
+
+    const main = document.querySelector('main');
+    const plantaVirtualContainer = document.getElementById('plantaVirtualContainer');
+    const btnContinuar = document.getElementById('btnContinuar');
+    const planta = document.getElementById('planta');
+    const btnReto = document.getElementById('btnReto');
+    const estadoCrecimiento = document.getElementById('estadoCrecimiento');
+
+    // Función abrir modal con texto
+    function abrirModal(tipo) {
+      infoContent.textContent = textos[tipo];
+      infoModal.style.display = 'block';
+      infoModal.focus();
+    }
+
+    // Cerrar modal
+    btnCloseInfo.onclick = () => {
+      infoModal.style.display = 'none';
+      // Volver foco al botón que abrió el modal
+      if(document.activeElement === btnCloseInfo) {
+        if(lastFocusedBtn) lastFocusedBtn.focus();
+      }
+    };
+
+    // Guardar último botón con foco
+    let lastFocusedBtn = null;
+    [btnAcerca, btnMision, btnVision].forEach(btn => {
+      btn.addEventListener('click', () => {
+        lastFocusedBtn = btn;
+        abrirModal(btn.id.replace('btn','').toLowerCase());
+      });
+    });
+
+    // Mostrar la planta virtual cuando pulsa continuar
+    btnContinuar.addEventListener('click', () => {
+      main.style.display = 'none';
+      plantaVirtualContainer.style.display = 'flex';
+      estadoCrecimiento.textContent = "Tu planta comienza como una semilla en una maceta.";
+    });
+
+    // Estado crecimiento (imita crecimiento)
+    let crecimiento = 0; // De 0 (semilla) a 5 (planta grande)
+
+    // Función para mostrar destellos
+    function crearDestello() {
+      const destello = document.createElement('div');
+      destello.classList.add('destello');
+      // posiciones aleatorias alrededor de la planta
+      const maxX = planta.clientWidth;
+      const maxY = planta.clientHeight;
+      const posX = Math.random() * maxX * 0.7 + maxX * 0.15; // centro-alrededor
+      const posY = Math.random() * maxY * 0.6 + maxY * 0.1;
+      destello.style.left = `${posX}px`;
+      destello.style.top = `${posY}px`;
+      destello.style.width = '20px';
+      destello.style.height = '20px';
+      planta.appendChild(destello);
+
+      // Animación terminar y eliminar
+      setTimeout(() => {
+        destello.remove();
+      }, 2000);
+    }
+
+    // Función para actualizar la planta visual segun crecimiento
+    function actualizarPlanta() {
+      crecimiento++;
+      if (crecimiento > 5) {
+        crecimiento = 5;
+        estadoCrecimiento.textContent = "Tu planta está totalmente crecida y feliz 🌿🌟";
+        return;
+      }
+      estadoCrecimiento.textContent = `Tu planta ha crecido nivel ${crecimiento} 🌱`;
+
+      // Cambiar imagen planta según crecimiento (0 a 5)
+      // Aquí deberías reemplazar con imágenes reales o estados reales
+      // Por simplicidad solo cambiaremos el background-size para simular crecimiento
+      const sizePercent = 40 + crecimiento * 10; // de 40% a 90%
+      planta.style.backgroundSize = `${sizePercent}% auto`;
+
+      // Mostrar destellos
+      for(let i=0;i<5;i++){
+        setTimeout(crearDestello, i * 300);
+      }
+    }
+
+    btnReto.addEventListener('click', () => {
+      if (crecimiento < 5) {
+        actualizarPlanta();
+      } else {
+        estadoCrecimiento.textContent = "¡Ya tu planta está al máximo crecimiento! ¡Buen trabajo!";
+      }
+    });
+
+    // Cerrar modal con Escape
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && infoModal.style.display === 'block') {
+        infoModal.style.display = 'none';
+        if(lastFocusedBtn) lastFocusedBtn.focus();
+      }
+    });
+  </script>
+</body>
+</html>
